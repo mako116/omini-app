@@ -1,0 +1,16 @@
+
+const Support = () => {
+    return (
+        <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="21" height="21" fill="url(#pattern0_219_823)" />
+            <defs>
+                <pattern id="pattern0_219_823" patternContentUnits="objectBoundingBox" width="1" height="1">
+                    <use transform="scale(0.00195312)" />
+                </pattern>
+            </defs>
+        </svg>
+
+    )
+}
+
+export default Support

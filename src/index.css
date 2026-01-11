@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+
+
+
+/* Nunito Medium */
+@font-face {
+    font-family: "SPNormal";
+    src: url("./assets/font/sf-pro-display/SFPRODISPLAYREGULAR.OTF") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Nunito Medium */
+@font-face {
+    font-family: "SPMedium";
+    src: url("./assets/font/sf-pro-display/SFPRODISPLAYMEDIUM.OTF") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+}
+
+
+
+/* Nunito Bold */
+@font-face {
+    font-family: "SPBold";
+    src: url("./assets/font/sf-pro-display/SFPRODISPLAYBOLD.OTF") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: "poppinsMedium";
+    src: url("./assets/font/poppins/Poppins-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: "poppinsNorm";
+    src: url("./assets/font/poppins/Poppins-Light.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.scroll-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
