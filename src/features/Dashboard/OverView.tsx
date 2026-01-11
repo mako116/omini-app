@@ -7,10 +7,58 @@ import AreaChart from "../../component/charts/AreaChart";
 import logo from "../../assets/Logo (1).png"
 import CardYellow from "../../assets/cardYellow";
 import Group from "../../assets/Group";
-import { Wallet, Wallet2, Wallet2Icon, WalletCards } from "lucide-react";
 import WalletCard from "../../assets/walletCard";
+import StickChart from "../../component/charts/ApexChart";
+import Coin from "../../assets/coin";
+import type { TransactionItem } from "../../component/Table/Tables";
+import Table from "../../component/Table/Tables";
 const OverView = () => {
 
+
+    const transactions: TransactionItem[] = [
+        {
+            name: "Seyi Perfume Store",
+            type: "Withdrawal",
+            amount: "₦12,700",
+            status: "Sucessful",
+            date: "June 19, 2023",
+            transactionId: "TXN-238923",
+        },
+        {
+            name: "John Electronics",
+            type: "Transfer",
+            amount: "₦5,000",
+            status: "Pending",
+            date: "June 20, 2023",
+            transactionId: "TXN-893221",
+        },
+        {
+            name: "Ada Fashion",
+            type: "Refund",
+            amount: "₦3,200",
+            status: "Cancelled",
+            date: "June 21, 2023",
+            transactionId: "TXN-111902",
+        },
+    ];
+    const viewsData = {
+        week: {
+            categories: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Today"],
+            data: [120000, 180000, 90000, 220000, 160000, 140000, 200000, 250000],
+        },
+        month: {
+            categories: ["W1", "W2", "W3", "W4"],
+            data: [820000, 740000, 960000, 1100000],
+        },
+        quarter: {
+            categories: ["Jan", "Feb", "Mar"],
+            data: [2200000, 1800000, 2600000],
+        },
+        year: {
+            categories: ["Q1", "Q2", "Q3", "Q4"],
+            data: [6200000, 5400000, 7200000, 8100000],
+        },
+    };
 
 
 
@@ -70,9 +118,12 @@ const OverView = () => {
                         {/* Chart Section */}
                         <div className="mt-5 py-4">
 
-                            <AreaChart series={chartSeries} height={350} />
+                            <AreaChart series={chartSeries} height={250} />
 
                         </div>
+
+
+
                     </div>
                     <div className=" ">
                         <CardBox
@@ -94,6 +145,34 @@ const OverView = () => {
                     </div>
                 </div>
 
+                <div className="flex items-start gap-4">
+                    <div className="w-[30%] rounded-[10px] bg-[#F0F4F8] p-[15px] ">
+                        <div className="flex items-center gap-2 border-b py-[10px] border-[#E3E3E3]">
+                            <span><Coin /></span>
+                            <h3
+                                style={{ fontFamily: 'SPMedium' }}
+                                className="text-[#121212] text-[13px] md:text-[16px] leading-[24px]">Activity Charts</h3>
+                        </div>
+                        <StickChart
+                            label="Views"
+                            height={100}
+                            dataMap={viewsData}
+                        />
+                    </div>
+
+                    <div className="w-full rounded-[10px] bg-[#F0F4F8] p-[15px]">
+                        <div className="flex items-center gap-2 border-b py-[10px] border-[#E3E3E3]">
+                            <span><Coin /></span>
+                            <h3
+                                style={{ fontFamily: 'SPMedium' }}
+                                className="text-[#121212] text-[13px] md:text-[16px] leading-[24px]">Activity Charts</h3>
+                        </div>
+                        <Table
+                            data={transactions}
+                            bgColor="#F0F4F8"
+                        />;
+                    </div>
+                </div>
 
             </div>
         </DashboardLayout>
