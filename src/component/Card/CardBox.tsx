@@ -11,8 +11,10 @@ interface StatCardProps {
     status2?: "Paid" | "Pending" | "Failed" | string; // typed for clarity
     icon?: any;
     className?: string;
+    members?: boolean;
+    clasessed?: string;
 }
-const CardBox = ({ icon, title, value2, title2, icon2, desc2, status2 }: StatCardProps) => {
+const CardBox = ({ clasessed, members, icon, title, value2, title2, icon2, desc2, status2 }: StatCardProps) => {
 
     const statusColor = {
         Paid: "text-[#2ECC71]",
@@ -21,7 +23,7 @@ const CardBox = ({ icon, title, value2, title2, icon2, desc2, status2 }: StatCar
     }[status2 || ""] || "text-gray-500";
 
     return (
-        <div className=" rounded-[10px] bg-[#F0F4F8] p-[15px] w-[350px]">
+        <div className={`rounded-[10px] bg-[#F0F4F8] p-[15px] w-[350px] ${clasessed}`}>
             <div className="flex items-center gap-2 border-b py-[10px] border-[#E3E3E3]">
                 <span>{icon}</span>
                 <h3
@@ -45,7 +47,12 @@ const CardBox = ({ icon, title, value2, title2, icon2, desc2, status2 }: StatCar
                         </div>
                     </div>
                 </div>
-                <p className=" text-[11px] text-[#008ACB]"> {value2}</p>
+                <div className="flex gap-1">
+                    <p className=" text-[11px] text-[#008ACB]"> {value2}</p>
+                    {members && (
+                        <p className=" text-[11px] text-[#C4C4C4]">Members</p>
+                    )}
+                </div>
             </div>
         </div>
     )

@@ -72,7 +72,7 @@ const DashboardLayout = ({ children }: MyComponentProps) => {
   //   }, 100);
   // }, [])
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-background">
+    <div className="flex h-screen w-full overflow-hidden bg-background pb-5">
       {/* Desktop Sidebar (NO SCROLL) */}
       <div className="hidden md:block h-screen">
         <Sidebar />

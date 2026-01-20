@@ -41,6 +41,17 @@ const OverView = () => {
             transactionId: "TXN-111902",
         },
     ];
+
+    const tableHeaders = [
+        "Name",
+        "Type",
+        "Amount",
+        "Status",
+        "Date",
+        "Transaction ID",
+    ];
+
+
     const viewsData = {
         week: {
             categories: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Today"],
@@ -88,8 +99,8 @@ const OverView = () => {
             <div className="flex flex-col gap-6 h-screen">
                 {/* Stats Section */}
                 <div className="flex justify-between">
-                    <div className=" w-[63%]">
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className=" flex-1">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mr-5">
                             <StatCard
                                 className="text-[#2F70F2]"
                                 icon={<Users />}
@@ -168,9 +179,12 @@ const OverView = () => {
                                 className="text-[#121212] text-[13px] md:text-[16px] leading-[24px]">Activity Charts</h3>
                         </div>
                         <Table
+                            classNames="border-b "
+                            headers={tableHeaders}
                             data={transactions}
                             bgColor="#F0F4F8"
-                        />;
+                            className="text-[#121212]"
+                        />
                     </div>
                 </div>
 

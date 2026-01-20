@@ -7,6 +7,8 @@ import { Toaster } from "./component/ui/toaster";
 import ScrollToTop from "./utlils/ScrollToTop";
 import Login from "./modules/Login";
 import OverView from "./features/Dashboard/OverView";
+import AnalyticsPage from "./features/Analytics/Analytics";
+import CommunityPage from "./features/Community/Community";
 
 const queryClient = new QueryClient();
 
@@ -19,7 +21,9 @@ const App = () => (
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<OverView />} />
-          {/*           <Route path="/promotion" element={<Promotion />} /> */}
+          <Route path="/analytics" element={<AnalyticsPage />} />
+          <Route path="/community" element={<CommunityPage />} />
+
           {/* auth */}
           <Route path="/login" element={<Login />} />
 

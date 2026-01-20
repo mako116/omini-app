@@ -1,14 +1,7 @@
-import { Bell, Menu } from "lucide-react";
+import { Bell, Bolt, Menu } from "lucide-react";
 import { Button } from "../ui/button";
-// import { Button } from "@/components/ui/button";
-// // import { Badge } from "@/components/ui/badge";
-// import {
-//   DropdownMenu,
-
-//   DropdownMenuTrigger,
-// } from "@/components/ui/dropdown-menu";
-// import LogoutMenu from "../LogoutMenu";
-// import { useUsersStore } from "@/store/usersStore";
+import { Badge } from "../ui/badge";
+import Comment from "../../assets/Comment";
 
 export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
   // const user = useUsersStore((state) => state.user);
@@ -46,8 +39,16 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
           <div className="w-2 h-2 rounded-full bg-success" />
           Open
         </Badge> */}
-        <Button variant="ghost" size="icon">
-          <Bell className="w-5 h-5" />
+        <Button className="p-0">
+          <Comment />
+        </Button>
+        <Button className="p-0">
+          <Bolt className="w-5 h-5" />
+        </Button>
+        <Button className="p-0"
+        // variant="ghost" size="icon"
+        >
+          <Bell />
         </Button>
         {/* <Button variant="ghost" size="icon"> */}
         {/* <LogoutMenu /> */}

@@ -1,4 +1,5 @@
 import React from "react";
+import type { UserStatus } from "../../features/Community/Community";
 
 export type TransactionStatus = "Sucessful" | "Pending" | "Cancelled";
 
@@ -7,18 +8,27 @@ export interface TransactionItem {
     type: string;
     amount: string;
     status: TransactionStatus;
-    date: string;
-    transactionId: string;
+    userStatus?: UserStatus;
+
+    date?: string;
+    transactionId?: string;
 }
 
 interface TableProps {
     data: TransactionItem[];
-    bgColor?: string; // table background
+    headers: string[];
+    bgColor?: string;
+    classNames?: string;
+    className?: string;
+
 }
 
 const Table: React.FC<TableProps> = ({
     data,
+    headers,
     bgColor = "#FFFFFF",
+    classNames,
+    className
 }) => {
     const getStatusColor = (status: TransactionStatus) =>
     ({
@@ -29,24 +39,17 @@ const Table: React.FC<TableProps> = ({
 
     return (
         <div
-            className="w-full rounded-[12px] p-4 overflow-x-auto"
+            className="w-full rounded-[12px]  overflow-x-auto"
             style={{ backgroundColor: bgColor }}
         >
-            <table className="w-full border-collapse">
+            <table className="w-full border-collapse ">
                 {/* Table Head */}
                 <thead>
-                    <tr className="border-b border-[#121212]">
-                        {[
-                            "Name",
-                            "Type",
-                            "Amount",
-                            "Status",
-                            "Date",
-                            "Transaction ID",
-                        ].map((head) => (
+                    <tr className={`${classNames}   border-[#121212]`}>
+                        {headers.map((head) => (
                             <th
                                 key={head}
-                                className="text-left text-[13px] font-medium text-[#121212] py-3"
+                                className={`${className} text-left text-[13px] font-medium  py-3`}
                             >
                                 {head}
                             </th>
@@ -58,16 +61,18 @@ const Table: React.FC<TableProps> = ({
                 <tbody>
                     {data.map((item, index) => (
                         <tr
+                            style={{ fontFamily: "poppinsNorm" }}
+
                             key={index}
                             className="border-b border-[#E3E3E3] last:border-b-0"
                         >
-                            <td className="py-3 text-[13px] text-[#444444]">
+                            <td className="py-3 text-[13px] text-[#A8A8A8]">
                                 {item.name}
                             </td>
-                            <td className="py-3 text-[13px] text-[#444444]">
+                            <td className="py-3 text-[13px] text-[#A8A8A8]">
                                 {item.type}
                             </td>
-                            <td className="py-3 text-[13px] font-medium text-[#121212]">
+                            <td className="py-3 text-[13px] font-medium text-[#A8A8A8]">
                                 {item.amount}
                             </td>
                             <td
@@ -77,10 +82,10 @@ const Table: React.FC<TableProps> = ({
                             >
                                 {item.status}
                             </td>
-                            <td className="py-3 text-[13px] text-[#444444]">
+                            <td className="py-3 text-[13px] text-[#A8A8A8]">
                                 {item.date}
                             </td>
-                            <td className="py-3 text-[13px] text-[#6B7280]">
+                            <td className="py-3 text-[13px] text-[#A8A8A8]">
                                 {item.transactionId}
                             </td>
                         </tr>
