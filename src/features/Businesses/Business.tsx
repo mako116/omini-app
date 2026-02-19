@@ -1,24 +1,14 @@
 import { StatCard } from "../../component/dashboard/StatCard";
 import DashboardLayout from "../../DashboardLayout/DashboardLayout";
-import Users from "../../assets/Users";
-import CardYellow from "../../assets/cardYellow";
-import Group from "../../assets/Group";
-import filterIcon from "../../assets/FilterIcon.png";
-import Calendar from "../../assets/CalendarIcon.png";
-import Dropdown from "../../assets/Dropdown";
 import { useMemo, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
 import type { FilterStatus } from "../../component/Filter/FilterTabs";
 import FilterTabs from "../../component/Filter/FilterTabs";
 import { Button } from "../../component/ui/button";
 import {
-    PlusCircle,
     SearchIcon,
-    Settings,
     Store,
-    UsersRound,
-    Wallet,
+
     Eye,
     Ban,
     CheckCircle,
@@ -172,9 +162,9 @@ const CommunityPage = () => {
     // Check if any filters are active
     const hasActiveFilters = filter !== "All" || searchTerm.length > 0;
 
-    const handleStatusChange = (businessId: string, newStatus: string) => {
-        updateBusinessStatus(businessId, newStatus);
-    };
+    // const handleStatusChange = (businessId: string, newStatus: string) => {
+    //     updateBusinessStatus(businessId, newStatus);
+    // };
 
     // Define status styles as a constant with proper typing
     const statusStyles: Record<BusinessStatus, string> = {
@@ -187,6 +177,13 @@ const CommunityPage = () => {
     // Define row actions with proper typing - all labels are strings
     const rowActions: RowAction<Business>[] = [
         // Block/Unblock actions (separate)
+        {
+            label: "View Details",
+            onClick: (row: Business) => {
+                navigate(`/business-page/${row.id}`);
+            },
+            icon: <Eye color="#212121" className="w-[20px] h-[20px]" />
+        },
         {
             label: "Block",
             onClick: (row: Business) => {
@@ -233,13 +230,7 @@ const CommunityPage = () => {
         },
 
         // View Details
-        {
-            label: "View Details",
-            onClick: (row: Business) => {
-                navigate(`/business-page/${row.id}`);
-            },
-            icon: <Eye color="#212121" className="w-[20px] h-[20px]" />
-        }
+
 
     ];
 
