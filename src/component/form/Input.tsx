@@ -13,6 +13,8 @@ interface InputProps {
     /** Icons */
     leftIcon?: React.ReactNode;
     rightIcon?: React.ReactNode;
+    name?: string;
+    disabled?: any;
 }
 
 const Input: React.FC<InputProps> = ({
@@ -24,7 +26,9 @@ const Input: React.FC<InputProps> = ({
     leftIcon,
     rightIcon,
     border,
-    className
+    className,
+    name,
+    disabled
 }) => {
     const [isFocused, setIsFocused] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
@@ -55,18 +59,19 @@ const Input: React.FC<InputProps> = ({
                     <input
                         type={isPassword && showPassword ? "text" : type}
                         value={value}
+                        disabled={disabled}
                         onChange={onChange}
                         placeholder={placeholder}
                         onFocus={() => setIsFocused(true)}
                         onBlur={() => setIsFocused(false)}
-
+                        name={name}
                         className={`
-                            placeholder:text-[#C4C4C4]
+                            
                             w-full h-[62px]
                             rounded-[50px]
                             ${border}
                             bg-[#fff]
-                            text-white
+                           
                             border
                              border-[#2A2F35]
                             outline-none

@@ -13,6 +13,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "../component/ui/sheet";
+import { useAuthStore } from "../lib/hooks/usersStore";
 
 interface MyComponentProps {
   children: React.ReactNode;
@@ -21,50 +22,50 @@ interface MyComponentProps {
 const DashboardLayout = ({ children }: MyComponentProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // const [showSideBar, setShowSideBar] = useState(false);
-  // const navigate = useNavigate();
+  const [showSideBar, setShowSideBar] = useState(false);
+  const navigate = useNavigate();
 
-  // const { user, token, fetchProfile, logout } = useUsersStore();
+  const { user, token, fetchProfile, logout } = useAuthStore();
 
-  // const toggleSideBar = () => setShowSideBar(!showSideBar);
+  const toggleSideBar = () => setShowSideBar(!showSideBar);
 
-  // useEffect(() => {
-  //   const init = async () => {
-  //     // No token at all → logout immediately
-  //     if (!token?.token) {
-  //       logout(navigate);
-  //       return;
-  //     }
+  useEffect(() => {
+    const init = async () => {
+      // No token at all → logout immediately
+      if (!token?.token) {
+        logout(navigate);
+        return;
+      }
 
-  //     try {
-  //       await fetchProfile();
+      try {
+        await fetchProfile();
 
-  //       // If fetchProfile completes but user not set → logout
-  //       const updatedUser = useUsersStore.getState().user;
-  //       if (!updatedUser) {
-  //         toast.error("User not found. Please log in again.");
-  //         logout(navigate);
-  //       }
-  //     } catch (err) {
-  //       console.error(" Error fetching user profile:", err);
-  //       toast.error("Session expired. Please log in again.");
-  //       logout(navigate);
-  //     }
-  //   };
+        // If fetchProfile completes but user not set → logout
+        const updatedUser = useAuthStore.getState().user;
+        if (!updatedUser) {
+          toast.error("User not found. Please log in again.");
+          logout(navigate);
+        }
+      } catch (err) {
+        console.error(" Error fetching user profile:", err);
+        toast.error("Session expired. Please log in again.");
+        logout(navigate);
+      }
+    };
 
-  //   init();
-  // }, [token, fetchProfile, logout, navigate]);
+    init();
+  }, [token, fetchProfile, logout, navigate]);
 
   // Show loader if profile still being fetched
-  // if (!user) {
-  //   return (
-  //     <div className="flex items-center justify-center h-screen bg-[#F9FAFB]">
-  //       <div className="text-gray-700 text-lg font-medium animate-pulse">
-  //         Loading dashboard...
-  //       </div>
-  //     </div>
-  //   );
-  // }
+  if (!user) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-[#F9FAFB]">
+        <div className="text-gray-700 text-lg font-medium animate-pulse">
+          Loading dashboard...
+        </div>
+      </div>
+    );
+  }
 
   // useEffect(() => {
   //   setTimeout(() => {

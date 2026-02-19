@@ -145,6 +145,7 @@ const OverView = () => {
                             desc2="June 19 2023 at 16.42 "
                             status2="Paid"
                             value2={'₦12.7'}
+                            clasessed="h-[294px]"
                         />
                         <ScrollCard
                             icon={<WalletCard />}

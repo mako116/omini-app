@@ -1,71 +1,110 @@
 import { StatCard } from "../../component/dashboard/StatCard";
 import DashboardLayout from "../../DashboardLayout/DashboardLayout";
 import Users from "../../assets/Users";
-import CardBox from "../../component/Card/CardBox";
-import SolarSystem from "../../assets/solar_round-transfer-horizontal-linear";
-import logo from "../../assets/Logo (1).png"
 import CardYellow from "../../assets/cardYellow";
 import Group from "../../assets/Group";
-import Coin from "../../assets/coin";
-import Table from "../../component/Table/Tables";
 import filterIcon from "../../assets/FilterIcon.png";
-// import Filter from "../../assets/Filter";
 import Calendar from "../../assets/CalendarIcon.png";
 import Dropdown from "../../assets/Dropdown";
-import PageHeader from "../../component/dashboard/PageHeader";
 import { useMemo, useState } from "react";
 import type { FilterStatus } from "../../component/Filter/FilterTabs";
 import FilterTabs from "../../component/Filter/FilterTabs";
 import { Button } from "../../component/ui/button";
-import { PlusCircle, Search, SearchIcon, Settings, Unlock, UnlockIcon, UnlockKeyholeIcon, UsersRound, Wallet } from "lucide-react";
+import { PlusCircle, SearchIcon, Settings, UnlockKeyholeIcon, UsersRound, Wallet } from "lucide-react";
 import type { Column } from "../../component/Table/Tabled";
 import Tabled from "../../component/Table/Tabled";
 
 export type UserStatus = "Active" | "Inactive" | "Suspended";
-export type TransactionStatus = "Sucessful" | "Pending" | "Cancelled";
+export type GroupType = "Private" | "Open";
 
 
 export interface TransactionItem {
-    name: string;
-    type: string;
-    amount: string;
-    status: TransactionStatus;
-    userStatus?: UserStatus;
-    GroupID?: number;
-    date?: string;
-    transactionId?: string;
+    groupID: string;
+    groupName: string;
+    groupType: GroupType;
+    members: number;
+    admin: number;
+    walletBalance: string;
+    status: UserStatus;
 }
 
 
 const CommunityPage = () => {
+    const [filter, setFilter] = useState<FilterStatus>("All");
 
     const transactions: TransactionItem[] = [
+
         {
-            GroupID: 101,
-            name: "Seyi Perfume Store",
-            type: "Withdrawal",
-            amount: "₦12,700",
-            status: "Sucessful",
-            userStatus: "Active",
-            date: "June 19, 2023",
+            groupID: "465524",
+            groupName: "Anna's VIP Group",
+            groupType: "Private",
+            members: 2345,
+            admin: 5,
+            walletBalance: "₦ 2345.00",
+            status: "Active",
         },
         {
-            GroupID: 102,
-            name: "John Electronics",
-            type: "Transfer",
-            amount: "₦5,000",
-            status: "Pending",
-            userStatus: "Inactive",
-            date: "June 20, 2023",
+            groupID: "465524",
+            groupName: "Anna's VIP Group",
+            groupType: "Private",
+            members: 2345,
+            admin: 5,
+            walletBalance: "₦ 2345.00",
+            status: "Inactive",
         },
         {
-            GroupID: 103,
-            name: "Ada Fashion",
-            type: "Refund",
-            amount: "₦3,200",
-            status: "Cancelled",
-            userStatus: "Suspended",
-            date: "June 21, 2023",
+            groupID: "465524",
+            groupName: "Anna's VIP Group",
+            groupType: "Open",
+            members: 2345,
+            admin: 5,
+            walletBalance: "₦ 2345.00",
+            status: "Active",
+        },
+        {
+            groupID: "465524",
+            groupName: "Anna's VIP Group",
+            groupType: "Private",
+            members: 2345,
+            admin: 5,
+            walletBalance: "₦ 2345.00",
+            status: "Suspended",
+        },
+        {
+            groupID: "465524",
+            groupName: "Anna's VIP Group",
+            groupType: "Open",
+            members: 2345,
+            admin: 5,
+            walletBalance: "₦ 2345.00",
+            status: "Active",
+        },
+        {
+            groupID: "465524",
+            groupName: "Anna's VIP Group",
+            groupType: "Open",
+            members: 2345,
+            admin: 5,
+            walletBalance: "₦ 2345.00",
+            status: "Inactive",
+        },
+        {
+            groupID: "465524",
+            groupName: "Anna's VIP Group",
+            groupType: "Private",
+            members: 2345,
+            admin: 5,
+            walletBalance: "₦ 2345.00",
+            status: "Active",
+        },
+        {
+            groupID: "465524",
+            groupName: "Anna's VIP Group",
+            groupType: "Open",
+            members: 2345,
+            admin: 5,
+            walletBalance: "₦ 2345.00",
+            status: "Suspended",
         },
     ];
 
@@ -107,15 +146,22 @@ const CommunityPage = () => {
     const columns: Column<TransactionItem>[] = [
         {
             key: "groupID",
-            header: "Group ID",
+            header: "GroupID",
+            render: (row) => <span className="font-bold text-[#121212]">#{row.groupID}</span>
         },
         {
-            key: "Group Name",
+            key: "groupName",
             header: "Group Name",
+            render: (row) => <span className="font-medium text-[#121212]">{row.groupName}</span>
         },
         {
-            key: "group type",
+            key: "groupType",
             header: "Group Type",
+            render: (row) => (
+                <span className={row.groupType === "Private" ? "text-[#3498DB]" : "text-[#F39C12]"}>
+                    {row.groupType}
+                </span>
+            )
         },
         {
             key: "members",
@@ -126,9 +172,9 @@ const CommunityPage = () => {
             header: "Admin",
         },
         {
-            key: "wallet",
+            key: "walletBalance",
             header: "Wallet Balance",
-            className: "font-medium",
+            render: (row) => <span className="font-medium text-[#121212]">{row.walletBalance}</span>
         },
         {
             key: "status",
@@ -136,152 +182,125 @@ const CommunityPage = () => {
             render: (row) => (
                 <div
                     className={`w-[112px] h-[30px] flex items-center justify-center rounded-[15px] text-[12px] font-medium
-                ${row.status === "Sucessful"
+                ${row.status === "Active"
                             ? "bg-[#2ECC71] text-white"
-                            : row.status === "Pending"
-                                ? "bg-[#F39C12] text-white"
-                                : "bg-[#E74C3C] text-white"
+                            : row.status === "Inactive"
+                                ? "bg-[#E74C3C] text-white"
+                                : "bg-[#F39C12] text-white"
                         }`}
                 >
                     {row.status}
                 </div>
             ),
         },
-        // {
-        //     key: "date",
-        //     header: "Date",
-        // },
     ];
 
 
-    const [filter, setFilter] = useState<FilterStatus>("All");
 
     const filteredTransactions = useMemo(() => {
         if (filter === "All") return transactions;
         return transactions.filter(
-            (item) => item.userStatus === filter
+            (item) => item.status === filter
         );
     }, [filter]);
 
     return (
         <DashboardLayout>
-            <div className="flex flex-col gap-6 h-screen">
-                {/* Stats Section */}
-                <PageHeader classH3="text-[25px] text-[#000000] md:text-[40px]" title="Community">
-                    {/* Filter Button */}
-                    <button className="flex py-2 pl-2 pr-4 w-[117px] h-[54px] items-center gap-2 border border-[#F0F4F8] rounded-[15px]">
-                        <div className="bg-[#F0F4F8] rounded-[15px] w-[48px] h-[48px] flex items-center">
-                            <img
-                                src={filterIcon}
-                                alt=""
-                                className="w-[30px] h-[30px] m-auto"
-                            />
-                        </div>
-                        <span
-                            style={{ fontFamily: "SPMedium" }}
-                            className="text-[#008ACB] text-[15px] font-medium"
-                        >
-                            Filter
-                        </span>
-                    </button>
+            <div className="flex flex-col gap-6 p-4 md:p-6 bg-[#F9FAFB] min-h-screen">
+                {/* Header Section */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <h1 className="text-[28px] md:text-[36px] font-bold text-[#121212]">Community</h1>
 
-                    {/* Date Button */}
-                    <button className="flex py-2 px-2 w-[228px] h-[60px] items-center gap-2 border border-[#F0F4F8] rounded-[15px]">
-                        <div className="bg-[#F0F4F8] rounded-[15px] w-[48px] h-[48px] flex items-center">
-                            <img
-                                src={Calendar}
-                                alt=""
-                                className="w-[15px] md:w-[25px] h-[15px] md:h-[25px] m-auto"
-                            />
-                        </div>
+                    <div className="flex items-center gap-3">
+                        {/* Filter Button */}
+                        <button className="flex h-[54px] items-center gap-2 px-4 border border-[#E3E3E3] rounded-[15px] bg-white hover:bg-gray-50 transition-colors">
+                            <img src={filterIcon} alt="" className="w-5 h-5" />
+                            <span className="text-[#008ACB] text-[15px] font-medium" style={{ fontFamily: "SPMedium" }}>Filter</span>
+                        </button>
 
-                        <div className="flex flex-col items-start">
-                            <span
-                                style={{ fontFamily: "poppinsNorm" }}
-                                className="text-[#000000] text-[8px] md:text-[10px]"
-                            >
-                                Date
-                            </span>
-                            <span
-                                style={{ fontFamily: "poppinsNorm" }}
-                                className="text-[#121212] text-[12px]"
-                            >
-                                01 Jan - 31 Jan 2026
-                            </span>
-                        </div>
-
-                        <Dropdown />
-                    </button>
-                </PageHeader>
-
-                <div className="flex flex-col">
-                    <div className=" flex-1">
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ">
-                            <StatCard
-                                className="text-[#2F70F2]"
-                                icon={<Users />}
-                                title="Total Users"
-                                value="200"
-                                classes="bg-[#F0F4F8] border-0 rounded-[12px]"
-                            />
-                            <StatCard
-                                className="text-[#876AFE]"
-                                icon={<Group />}
-                                title="Total Transactions"
-                                value="150"
-                                classes="bg-[#F0F4F8] border-0 rounded-[12px]"
-
-                            />
-                            <StatCard
-                                className="text-[#FFBC02]"
-                                icon={<CardYellow />}
-                                title="Total Stores"
-                                value="50"
-                                classes="bg-[#F0F4F8] border-0 rounded-[12px]"
-
-                            />
-
-                        </div>
-
-                        <div className="flex justify-between mt-4">
-                            <FilterTabs value={filter} onChange={setFilter} />
-
-                            <div className="flex gap-3">
-                                <Button className="bg-[#F0F4F8] text-[#008ACB]">
-                                    <PlusCircle />
-                                    Add
-                                </Button>
-                                <Button className="bg-[#F0F4F8] text-[#008ACB]">
-                                    <SearchIcon />
-
-                                </Button>
+                        {/* Date Button */}
+                        <button className="flex h-[54px] items-center gap-3 px-4 border border-[#E3E3E3] rounded-[15px] bg-white hover:bg-gray-50 transition-colors">
+                            <img src={Calendar} alt="" className="w-5 h-5" />
+                            <div className="flex flex-col items-start leading-tight">
+                                <span className="text-[#121212] opacity-50 text-[10px]" style={{ fontFamily: "poppinsNorm" }}>Date</span>
+                                <span className="text-[#121212] text-[13px] font-medium" style={{ fontFamily: "poppinsNorm" }}>01 Jan - 31 Jan 2026</span>
                             </div>
-                        </div>
-
-                        {/* Table */}
-                        <div className="mt-5 mr-5 w-full rounded-[10px] bg-[#fff] ">
-
-                            <Tabled<TransactionItem>
-                                data={filteredTransactions}
-                                columns={columns}
-                                rowActions={rowActions}
-                                bgColor="#fff"
-                                classes="h-[500px]"
-                                headerClassName="bg-[#F0F4F8] px-4"
-                                rowClassName="px-4"
-                            />
-
-                        </div>
-
+                            <Dropdown />
+                        </button>
                     </div>
-
                 </div>
 
+                {/* Stats Section */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <StatCard
+                        title="Total Users"
+                        value="14,7 M"
+                        change="32%"
+                        isPositive={true}
+                        icon={<Users />}
+                        className="text-[#008ACB]"
+                        classes="bg-[#F0F4F8] border-0"
+                    />
+                    <StatCard
+                        title="Total Transactions"
+                        value="₦ 1.234.10"
+                        change="32%"
+                        isPositive={false}
+                        icon={<Group />}
+                        className="text-[#876AFE]"
+                        classes="bg-[#F0F4F8] border-0"
+                    />
+                    <StatCard
+                        title="Total Stores"
+                        value="3.442"
+                        change="32%"
+                        isPositive={true}
+                        icon={<CardYellow />}
+                        className="text-[#FFBC02]"
+                        classes="bg-[#F0F4F8] border-0"
+                    />
+                    <StatCard
+                        title="Total Stores"
+                        value="3.442"
+                        change="32%"
+                        isPositive={true}
+                        icon={<CardYellow />}
+                        className="text-[#FFBC02]"
+                        classes="bg-[#F0F4F8] border-0"
+                    />
+                </div>
 
+                {/* Filter and Action Buttons */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mt-2">
+                    <FilterTabs value={filter} onChange={setFilter} />
 
+                    <div className="flex gap-3">
+                        <Button className="h-[48px] px-6 bg-[#F0F4F8] text-[#008ACB] border-0 hover:bg-[#E5E9ED] rounded-[12px] flex items-center gap-2">
+                            <PlusCircle className="w-5 h-5" />
+                            <span className="font-medium">Add</span>
+                        </Button>
+                        <Button className="w-[48px] h-[48px] p-0 bg-[#F0F4F8] text-[#008ACB] border-0 hover:bg-[#E5E9ED] rounded-[12px] flex items-center justify-center">
+                            <SearchIcon className="w-5 h-5" />
+                        </Button>
+                    </div>
+                </div>
+
+                {/* Table Section */}
+                <div className="bg-white rounded-[20px] shadow-sm overflow-hidden p-2">
+                    <Tabled<TransactionItem>
+                        data={filteredTransactions}
+                        columns={columns}
+                        rowActions={rowActions}
+                        bgColor="#fff"
+                        classes="w-full"
+                        headerClassName="bg-[#F0F4F8] text-[#008ACB] rounded-t-[10px]"
+                        rowClassName="hover:bg-gray-50 transition-colors border-b border-[#F0F4F8] last:border-0"
+                    />
+                </div>
             </div>
         </DashboardLayout>
     );
 };
 
 export default CommunityPage;
+

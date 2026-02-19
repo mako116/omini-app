@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { MoreHorizontal, MoreVertical } from "lucide-react";
 
 export type Column<T> = {
@@ -8,7 +8,7 @@ export type Column<T> = {
     className?: string;
 };
 
-interface RowAction<T> {
+export interface RowAction<T> {
     label: string;
     onClick: (row: T) => void;
     icon?: React.ReactNode;
@@ -34,10 +34,45 @@ function Tabled<T>({
     classes
 }: TabledProps<T>) {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
+    const dropdownRef = useRef<HTMLDivElement>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+
+    // Handle click outside to close dropdown
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (
+                dropdownRef.current &&
+                !dropdownRef.current.contains(event.target as Node) &&
+                buttonRef.current &&
+                !buttonRef.current.contains(event.target as Node)
+            ) {
+                setOpenIndex(null);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
+    // Close dropdown when Escape key is pressed
+    useEffect(() => {
+        const handleEscKey = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setOpenIndex(null);
+            }
+        };
+
+        document.addEventListener("keydown", handleEscKey);
+        return () => {
+            document.removeEventListener("keydown", handleEscKey);
+        };
+    }, []);
 
     return (
         <div
-            className={`w-full rounded-[12px] overflow-x-auto ${classes}`}
+            className={`w-full rounded-[12px] overflow-x-auto scroll-container ${classes}`}
             style={{ backgroundColor: bgColor }}
         >
             <table className="w-full border-collapse">
@@ -46,7 +81,7 @@ function Tabled<T>({
                         {columns.map((col) => (
                             <th
                                 key={String(col.key)}
-                                className={`text-left text-[13px] font-medium py-3 ${col.className ?? ""}`}
+                                className={`text-left p-2 text-[13px] font-medium py-3 ${col.className ?? ""}`}
                             >
                                 {col.header}
                             </th>
@@ -64,7 +99,7 @@ function Tabled<T>({
                             {columns.map((col) => (
                                 <td
                                     key={String(col.key)}
-                                    className="py-3 text-[13px] text-[#A8A8A8]"
+                                    className="p-3 text-[13px] text-[#A8A8A8]"
                                 >
                                     {col.render
                                         ? col.render(row)
@@ -74,20 +109,24 @@ function Tabled<T>({
 
                             {/* ACTIONS COLUMN */}
                             {rowActions && (
-                                <td className="relative py-3">
+                                <td className="relative py-3 ">
                                     <button
+                                        ref={buttonRef}
                                         onClick={() =>
                                             setOpenIndex(
                                                 openIndex === index ? null : index
                                             )
                                         }
-                                        className="p-2 rounded-full hover:bg-[#F0F4F8]"
+                                        className="p-2 cursor-pointer rounded-full hover:bg-[#F0F4F8] focus:outline-none focus:ring-2 focus:ring-[#008ACB] focus:ring-opacity-50"
                                     >
                                         <MoreHorizontal color="#B3DDF3" className="w-[25px] h-[25px]" />
                                     </button>
 
                                     {openIndex === index && (
-                                        <div className="absolute right-0 top-10 z-50 w-[236px] h-[258px] bg-white rounded-[10px] shadow-md border">
+                                        <div
+                                            ref={dropdownRef}
+                                            className="z-[100] absolute right-0 cursor-pointer top-10  w-[236px] h-auto bg-white rounded-[10px] shadow-md border animate-in fade-in-50 duration-200"
+                                        >
                                             {rowActions.map((action) => (
                                                 <button
                                                     key={action.label}
@@ -95,9 +134,10 @@ function Tabled<T>({
                                                         action.onClick(row);
                                                         setOpenIndex(null);
                                                     }}
-                                                    className="w-full h-[51px] mt-2 pb-6 border-b border-[#F0F4F8] flex gap-3 px-4 py-2 text-left text-[13px] md:text-[18px] text-[#000] hover:bg-[#F0F4F8]"
+                                                    className="w-full h-[51px] first:mt-2 border-b border-[#F0F4F8] last:border-b-0 flex gap-3 px-4 py-2 text-left text-[13px] md:text-[14px] text-[#000] hover:bg-[#F0F4F8] transition-colors duration-150"
                                                 >
-                                                    <span>{action.icon}</span>   {action.label}
+                                                    <span className="flex items-center">{action.icon}</span>
+                                                    <span className="flex items-center">{action.label}</span>
                                                 </button>
                                             ))}
                                         </div>

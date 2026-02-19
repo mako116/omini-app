@@ -53,7 +53,7 @@ const navigation = [
       { name: "Analytics", href: "/analytics", icon: Analytics },
       { name: "Community", href: "/community", icon: ChatsCircle },
       { name: "Transaction", href: "/transaction", icon: Cardholder },
-      { name: "Businesses", href: "/businesses", icon: Briefcase },
+      { name: "Businesses", href: "/business-page", icon: Briefcase },
       { name: "Orders", href: "/orders", icon: Orders }, // image
     ],
   },

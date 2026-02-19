@@ -49,3 +49,26 @@ export function formatDate(
     day: "2-digit",
   });
 }
+
+
+// utlils/formatters.ts
+
+export const formatCurrencies = (amount: number, currency: string = '₦'): string => {
+  return `${currency} ${amount.toLocaleString('en-NG', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+};
+
+export const formatDates = (dateString: string): string => {
+  return new Date(dateString).toLocaleDateString('en-NG', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+};
+
+export const formatPhoneNumber = (phone: string): string => {
+  // Format Nigerian phone numbers
+  return phone.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3');
+};
